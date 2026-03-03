@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="es" data-theme="light"></html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Chorizería Express</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='images/Logo.png') }}" alt="La Chorizería Express">
+        <span class="logo-text">La Chorizería <strong>Express</strong></span>
+         <a href="{{ url_for('landingPage') }}"></a>
+    </div>
+
+    <nav class="nav">
+        <button class="dark-toggle" id="darkToggle" title="Cambiar modo">
+            <span class="toggle-icon">☀️</span>
+            <span class="toggle-text">Claro</span>
+        </button>
+        <a href="{{ url_for('landingPage') }}" class="nav-link">Inicio</a>
+        <a href="{{ url_for('productos') }}" class="nav-link">Tienda</a>
+        <a href="{{ url_for('nosotros') }}" class="nav-link">Nosotros</a>
+
+        {% if session.get("login") %}
+            
+            <span class="nav-link">
+                👋 Hola, {{ session.get("login-usr") }}
+            </span>
+
+    
+            <a href="{{ url_for('cerrarSesion') }}" class="nav-link login-btn">Cerrar Sesión</a>
+            {% else %}
+
+            <a href="{{ url_for('appLogin') }}" class="nav-link login-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4z"/>
+                </svg>
+                Iniciar Sesión
+            </a>
+
+        {% endif %}
+    </nav>
+
+    <button class="menu-toggle">&#9776;</button>
+</header>
+
+<!-- MENÚ MÓVIL -->
+<nav class="nav-mobile" id="navMobile">
+    <a href="{{ url_for('landingPage') }}" class="nav-link">Inicio</a>
+    <a href="{{ url_for('productos') }}" class="nav-link">Tienda</a>
+    <a href="{{ url_for('nosotros') }}" class="nav-link">Nosotros</a>
+    <a href="#contacto" class="nav-link login-btn">Iniciar Sesión</a>
+</nav>
+
+{% block content %}
+{% endblock %}
+
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <img src="{{ url_for('static', filename='images/Logo.png') }}" alt="Logo">
+            <p>Sabor artesanal que enamora desde el primer bocado.</p>
+        </div>
+        <div class="footer-links">
+            <h4>Navegación</h4>
+            <a href="#">Inicio</a>
+            <a href="#">Tienda</a>
+            <a href="#">Contacto</a>
+        </div>
+        <div class="footer-contact">
+            <h4>Contacto</h4>
+            <p>📍 Calle Principal #123, México</p>
+            <p>📞 55 1234 5678</p>
+            <p>📧 contacto@chorizeria.com</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 La Chorizería Express — Todos los derechos reservados</p>
+    </div>
+</footer>
+
+    <script>
+        document.getElementById("darkToggle").addEventListener("click", function() {
+            const html = document.documentElement;
+            const isDark = html.getAttribute("data-theme") === "dark";
+            const nuevoTema = isDark ? "light" : "dark";
+            
+            html.setAttribute("data-theme", nuevoTema);
+            localStorage.setItem("tema", nuevoTema);
+            
+            this.querySelector(".toggle-icon").textContent = isDark ? "☀️" : "🌙";
+            this.querySelector(".toggle-text").textContent = isDark ? "Claro" : "Oscuro";
+        });
+
+        // Sincronizar ícono del botón al cargar
+        const temaActual = localStorage.getItem("tema") || "light";
+        const btn = document.getElementById("darkToggle");
+        if (temaActual === "dark") {
+            btn.querySelector(".toggle-icon").textContent = "🌙";
+            btn.querySelector(".toggle-text").textContent = "Oscuro";
+        }
+    </script>
+
+    <script>
+        const temaGuardado = localStorage.getItem("tema") || "light";
+        document.documentElement.setAttribute("data-theme", temaGuardado);
+    </script>
+
+    <script>
+        document.querySelector(".menu-toggle").addEventListener("click", function() {
+            const nav = document.getElementById("navMobile");
+            nav.classList.toggle("abierto");
+        });
+
+        // Cerrar menú al hacer clic en un enlace
+        document.querySelectorAll("#navMobile .nav-link").forEach(link => {
+            link.addEventListener("click", () => {
+                document.getElementById("navMobile").classList.remove("abierto");
+            });
+        });
+    </script>
+
+    <script>
+        document.querySelectorAll("aside a").forEach(link => {
+            link.addEventListener("click", function(e) {
+                e.preventDefault();
+                document.querySelectorAll("aside a").forEach(a => a.classList.remove("active"));
+                this.classList.add("active");
+
+                const categoria = this.dataset.categoria;
+                document.querySelectorAll(".card").forEach(card => {
+                    if (categoria === "todo" || card.dataset.categoria === categoria) {
+                        card.style.display = "flex";
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            });
+        });
+
+        const overlay = document.getElementById("modalOverlay");
+        const modalTitulo = document.getElementById("modalTitulo");
+        const modalContenido = document.getElementById("modalContenido");
+
+        document.querySelectorAll(".btn-info").forEach(btn => {
+            btn.addEventListener("click", function() {
+                const card = this.closest(".card");
+                const nombre = card.querySelector("h4").textContent;
+                modalTitulo.textContent = nombre;
+                modalContenido.textContent = this.dataset.ingredientes;
+                overlay.classList.add("abierto");
+            });
+        });
+
+        document.getElementById("modalCerrar").addEventListener("click", () => {
+            overlay.classList.remove("abierto");
+        });
+
+        overlay.addEventListener("click", function(e) {
+            if (e.target === overlay) overlay.classList.remove("abierto");
+        });
+    </script>
+
+    <script>
+                /* ── BUSCADOR EN TIEMPO REAL ── */
+        const buscadorProductos = document.getElementById("buscadorProductos");
+        const contadorResultados = document.getElementById("contadorResultados");
+        const sinResultados = document.getElementById("sinResultados");
+
+        buscadorProductos.addEventListener("input", function() {
+            const texto = this.value.toLowerCase().trim();
+            const cards = document.querySelectorAll(".card");
+            let visibles = 0;
+
+            cards.forEach(card => {
+                const nombre = card.querySelector("h4").textContent.toLowerCase();
+                const desc   = card.querySelector(".card-body p").textContent.toLowerCase();
+
+                if (nombre.includes(texto) || desc.includes(texto)) {
+                    card.classList.remove("oculta");
+                    visibles++;
+                } else {
+                    card.classList.add("oculta");
+                }
+            });
+
+            // Actualizar contador
+            contadorResultados.textContent = visibles === 1
+                ? "1 producto"
+                : `${visibles} productos`;
+
+            // Mostrar mensaje si no hay resultados
+            sinResultados.classList.toggle("visible", visibles === 0);
+        });
+    </script>
+    
+    <script>
+    /* ══════════════════════════════════════
+    VALIDACIONES FORMULARIO
+    ══════════════════════════════════════ */
+
+    function setError(fgId, msg) {
+        const fg = document.getElementById(fgId);
+        fg.querySelector(".error-msg").textContent = "⚠️ " + msg;
+        fg.classList.add("invalid");
+        fg.classList.remove("valido");
+        return false;
+    }
+
+    function setOk(fgId) {
+        const fg = document.getElementById(fgId);
+        fg.classList.remove("invalid");
+        fg.classList.add("valido");
+        return true;
+    }
+
+    /* ── NOMBRE ── */
+    function validarNombre() {
+        const v = document.getElementById("cfNombre").value.trim();
+        if (v === "")                        return setError("cf-nombre", "El nombre no puede estar vacío.");
+        if (v.length < 3)                    return setError("cf-nombre", "Mínimo 3 caracteres.");
+        if (v.length > 50)                   return setError("cf-nombre", "Máximo 50 caracteres.");
+        if (/\d/.test(v))                    return setError("cf-nombre", "No puede contener números.");
+        if (/[^a-zA-ZáéíóúÁÉÍÓÚüÜñÑ\s]/.test(v)) return setError("cf-nombre", "No puede contener caracteres especiales.");
+        return setOk("cf-nombre");
+    }
+
+    /* ── CORREO ── */
+    function validarCorreo() {
+        const v = document.getElementById("cfCorreo").value.trim();
+        const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        if (v === "")                        return setError("cf-correo", "El correo no puede estar vacío.");
+        if (v.length < 6)                    return setError("cf-correo", "El correo es demasiado corto.");
+        if (v.length > 100)                  return setError("cf-correo", "El correo es demasiado largo.");
+        if (!v.includes("@"))                return setError("cf-correo", "Falta el símbolo @.");
+        if (!regex.test(v))                  return setError("cf-correo", "Formato de correo inválido.");
+        return setOk("cf-correo");
+    }
+
+    /* ── TELÉFONO ── */
+    function validarTelefono() {
+        const v = document.getElementById("cfTelefono").value.trim();
+        if (v === "")                        return setError("cf-telefono", "El teléfono no puede estar vacío.");
+        if (/[a-zA-Z]/.test(v))             return setError("cf-telefono", "Solo se permiten números.");
+        if (/[^0-9\s]/.test(v))             return setError("cf-telefono", "No se permiten caracteres especiales.");
+        if (v.replace(/\s/g,"").length < 10) return setError("cf-telefono", "Mínimo 10 dígitos.");
+        if (v.replace(/\s/g,"").length > 15) return setError("cf-telefono", "Máximo 15 dígitos.");
+        return setOk("cf-telefono");
+    }
+
+    /* ── ASUNTO ── */
+    function validarAsunto() {
+        const v = document.getElementById("cfAsunto").value;
+        if (v === "")                        return setError("cf-asunto", "Selecciona un asunto.");
+        return setOk("cf-asunto");
+    }
+
+    /* ── MENSAJE ── */
+    function validarMensaje() {
+        const v = document.getElementById("cfMensaje").value.trim();
+        if (v === "")                        return setError("cf-mensaje", "El mensaje no puede estar vacío.");
+        if (v.length < 10)                   return setError("cf-mensaje", "Mínimo 10 caracteres.");
+        if (v.split(" ").filter(p => p).length < 3) return setError("cf-mensaje", "Escribe al menos 3 palabras.");
+        if (v.length > 500)                  return setError("cf-mensaje", "Máximo 500 caracteres.");
+        return setOk("cf-mensaje");
+    }
+
+    /* ── BLUR EN TIEMPO REAL ── */
+    document.getElementById("cfNombre").addEventListener("blur", validarNombre);
+    document.getElementById("cfCorreo").addEventListener("blur", validarCorreo);
+    document.getElementById("cfTelefono").addEventListener("blur", validarTelefono);
+    document.getElementById("cfAsunto").addEventListener("change", validarAsunto);
+    document.getElementById("cfMensaje").addEventListener("blur", validarMensaje);
+
+    /* ── LIMPIAR AL ESCRIBIR ── */
+    ["cfNombre","cfCorreo","cfTelefono","cfMensaje"].forEach(id => {
+        document.getElementById(id).addEventListener("input", function() {
+            const fg = this.closest(".form-group");
+            if (this.value.trim() !== "") fg.classList.remove("invalid");
+        });
+    });
+
+    /* ── CONTADOR CARACTERES ── */
+    document.getElementById("cfMensaje").addEventListener("input", function() {
+        const contador = document.getElementById("charContador");
+        contador.textContent = `${this.value.length} / 500`;
+        contador.style.color = this.value.length > 450 ? "#c4161c" : "#aaa";
+    });
+
+    /* ── ENVÍO ── */
+    document.getElementById("btnEnviar").addEventListener("click", function() {
+        const nombreOk   = validarNombre();
+        const correoOk   = validarCorreo();
+        const telefonoOk = validarTelefono();
+        const asuntoOk   = validarAsunto();
+        const mensajeOk  = validarMensaje();
+        const privacidad = document.getElementById("cfPrivacidad").checked;
+
+        if (!privacidad) {
+            mostrarToast("⚠️ Acepta la política de privacidad.", "error");
+            return;
+        }
+
+        if (!nombreOk || !correoOk || !telefonoOk || !asuntoOk || !mensajeOk) {
+            mostrarToast("⚠️ Corrige los errores antes de enviar.", "error");
+            return;
+        }
+
+        const btn = this;
+        btn.disabled = true;
+        btn.querySelector(".btn-texto").style.display = "none";
+        btn.querySelector(".btn-loading").style.display = "inline";
+
+        setTimeout(() => {
+            btn.disabled = false;
+            btn.querySelector(".btn-texto").style.display = "inline";
+            btn.querySelector(".btn-loading").style.display = "none";
+            document.getElementById("exitoNombre").textContent =
+                document.getElementById("cfNombre").value.trim();
+            document.getElementById("exitoMsg").classList.add("visible");
+        }, 2000);
+    });
+
+    /* ── LIMPIAR FORMULARIO ── */
+    document.getElementById("btnNuevo").addEventListener("click", function() {
+        document.getElementById("exitoMsg").classList.remove("visible");
+        ["cfNombre","cfCorreo","cfTelefono","cfMensaje"].forEach(id => {
+            document.getElementById(id).value = "";
+        });
+        document.getElementById("cfAsunto").value = "";
+        document.getElementById("cfPrivacidad").checked = false;
+        document.getElementById("charContador").textContent = "0 / 500";
+        document.querySelectorAll(".form-group").forEach(fg => {
+            fg.classList.remove("invalid","valido");
+        });
+    });
+    </script>
+</body>
+</body>
+</html>
+

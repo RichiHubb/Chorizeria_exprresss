@@ -1,0 +1,56 @@
+/* Fondo general */
+.login-container {
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Tarjeta del login */
+.login-card {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    color: white;
+}
+
+/* Icono grande */
+.login-icon {
+    font-size: 3.5rem;
+    color: #ffffffd9;
+}
+
+/* Inputs */
+.login-card .form-control {
+    color: #fff;
+    border: none;
+    padding: 12px;
+}
+
+.login-card .form-control::placeholder { 
+    color: #e4e4e4;
+}
+
+.login-card .form-control:focus {
+    box-shadow: 0 0 10px rgba(255,255,255,.2);
+    color: #fff;
+}
+
+/* Etiquetas */
+.login-card label {
+    font-weight: 600;
+}
+
+/* Botón */
+.login-card button {
+    border-radius: 10px;
+    font-size: 1.2rem;
+}
+
+/* Links */
+.login-card a {
+    color: #cfd2ff;
+}
+
+.login-card a:hover {
+    text-decoration: underline;
+}

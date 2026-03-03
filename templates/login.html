@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Tienda{% endblock %}
+
+{% block content %}
+
+   
+<!-- FORMULARIO DE CONTACTO -->
+    <!-- FORMULARIO DE CONTACTO -->
+<section class="contacto-section" id="contacto">
+    <div class="contacto-header">
+        <span class="section-badge">📬 Contáctanos</span>
+        <h3>Hablemos de tu próxima <span class="highlight-dark">parrillada</span></h3>
+        <p>Completa el formulario y un asesor te contactará en menos de 24 horas.</p>
+    </div>
+
+    <div class="contacto-wrapper">
+
+        <!-- PANEL IZQUIERDO -->
+        <div class="contacto-info">
+            <div class="info-card">
+                <div class="info-icon"></div>
+                <div>
+                    <strong>Dirección</strong>
+                    <span>Calle Principal #123, México</span>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon"></div>
+                <div>
+                    <strong>Teléfono</strong>
+                    <span>55 1234 5678</span>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon"></div>
+                <div>
+                    <strong>Correo</strong>
+                    <span>contacto@chorizeria.com</span>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon"></div>
+                <div>
+                    <strong>Horario</strong>
+                    <span>Lun–Sáb: 9:00 am – 7:00 pm</span>
+                </div>
+            </div>
+            <div class="info-divider"></div>
+            <p class="info-nota"> Tiempo de respuesta promedio: <strong>2 horas</strong></p>
+        </div>
+
+        <!-- FORMULARIO -->
+        <div class="contacto-form">
+            <div class="form-row">
+                <!-- CORRECTO — el for del label coincide con el id del input -->
+                <div class="form-group" id="cf-nombre">
+                    <label for="cfNombre">Nombre completo *</label>
+                    <input type="text" id="cfNombre" name="nombre" placeholder="Ej. Juan Pérez" maxlength="50" />
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-group" id="cf-correo">
+                    <label for="cfCorreo">Correo electrónico *</label>
+                    <input type="email" id="cfCorreo" name="correo" placeholder="tucorreo@email.com" />
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-group" id="cf-telefono">
+                    <label for="cfTelefono">Teléfono *</label>
+                    <input type="tel" id="cfTelefono" name="telefono" placeholder="55 0000 0000" maxlength="15" />
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-group" id="cf-asunto">
+                    <label for="cfAsunto">Asunto *</label>
+                    <select id="cfAsunto" name="asunto">
+                        <option value="">-- Selecciona --</option>
+                        <option value="mayoreo">Pedido mayoreo</option>
+                        <option value="info">Información de productos</option>
+                        <option value="distribucion">Distribución</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-group" id="cf-mensaje">
+                    <label for="cfMensaje">Mensaje *</label>
+                    <textarea id="cfMensaje" name="mensaje" rows="5" 
+                            placeholder="Cuéntanos en qué podemos ayudarte..." 
+                            maxlength="500"></textarea>
+                    <span class="error-msg"></span>
+                    <span class="char-contador" id="charContador">0 / 500</span>
+                </div>
+            <div class="form-check">
+                <input type="checkbox" id="cfPrivacidad" />
+                <label for="cfPrivacidad">Acepto el tratamiento de mis datos conforme a la política de privacidad.</label>
+            </div>
+            <button class="btn-enviar" id="btnEnviar">
+                <span class="btn-texto">Enviar mensaje </span>
+                <span class="btn-loading" style="display:none">Enviando...</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ÉXITO -->
+    <div class="exito-msg" id="exitoMsg">
+        <div class="exito-box">
+            <div class="exito-icono"></div>
+            <h4>¡Mensaje enviado con éxito!</h4>
+            <p>Gracias por contactarnos, <strong id="exitoNombre"></strong>. Te responderemos pronto.</p>
+            <button class="btn-nuevo" id="btnNuevo">Enviar otro mensaje</button>
+        </div>
+    </div>
+</section>
+
+   
+
+{% endblock %}

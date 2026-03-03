@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+
+{% block title %}Tienda{% endblock %}
+
+{% block content %}
+
+<!-- CONTENIDO -->
+<div class="container">
+    <aside>
+        <h3>Categorías</h3>
+        <a href="#" class="active" data-categoria="todo">🛒 Todo</a>
+        <a href="#" data-categoria="chorizo">🥩 Tradicionales</a>
+        <a href="#" data-categoria="cerdo">🐷 Cerdo</a>
+        <a href="#" data-categoria="res">🍔 Res</a>
+        <a href="#" data-categoria="salsas">🌿 Salsas</a>
+    </aside>
+
+    <main>
+        <div class="section-header">
+            <h2 class="titulo-productos">Nuestros Productos</h2>
+            <p>Descubre nuestra selección de chorizos artesanales</p>
+        </div>
+
+        <div class="buscador-wrapper">
+                <span class="buscador-icono"></span>
+                <input type="text" id="buscadorProductos" placeholder="Buscar producto..." />
+                <span class="buscador-contador" id="contadorResultados">8 productos</span>
+        </div>
+
+        <div class="sin-resultados" id="sinResultados">
+                 No se encontraron productos con ese nombre.
+        </div>
+
+        <section class="productos">
+
+            
+
+            
+
+
+        <div class="card" data-categoria="chorizo">
+            <div class="card-badge">Más vendido</div>
+            <img src="{{ url_for('static', filename='images/ch1.png') }}" alt="Chistorras">
+            <div class="card-body">
+                <h4>Chistorras</h4>
+                <div class="reseñas">⭐⭐⭐⭐⭐ <span>(162 reseñas)</span></div>
+                <p>Chorizo artesanal con especias tradicionales y sabor intenso.</p>
+                <div class="card-footer">
+                    <div class="precio">$120 <small>MXN</small></div>
+                    <a href="#" class="btn">+ Carrito</a>
+                </div>
+                <button class="btn-info" data-ingredientes="Carne de cerdo, pimentón rojo, ajo, orégano, sal de mar, pimienta negra, vinagre blanco, tripa natural.">📋 Ingredientes</button>
+            </div>
+        </div>
+
+        <div class="card" data-categoria="chorizo">
+            <img src="{{ url_for('static', filename='images/ch2.png') }}" alt="Choriburger">
+            <div class="card-body">
+                <h4>Choriburger</h4>
+                <div class="reseñas">⭐⭐⭐⭐⭐ <span>(32 reseñas)</span></div>
+                <p>Preparado con chile verde y hierbas frescas.</p>
+                <div class="card-footer">
+                    <div class="precio">$135 <small>MXN</small></div>
+                    <a href="#" class="btn">+ Carrito</a>
+                </div>
+                <button class="btn-info" data-ingredientes="Carne de cerdo molida, chile verde, cilantro fresco, ajo, cebolla, comino, sal, pimienta, tripa de colágeno.">📋 Ingredientes</button>
+            </div>
+        </div>
+
+        <div class="card" data-categoria="cerdo">
+            <img src="{{ url_for('static', filename='images/cerdo1.png') }}" alt="Costilla de cerdo">
+            <div class="card-body">
+                <h4>Costilla de cerdo</h4>
+                <div class="reseñas">⭐⭐⭐⭐ <span>(32 reseñas)</span></div>
+                <p>Corte jugoso con sabor intenso ideal para asar u hornear.</p>
+                <div class="card-footer">
+                    <div class="precio">$165 <small>MXN</small></div>
+                    <a href="#" class="btn">+ Carrito</a>
+                </div>
+                <button class="btn-info" data-ingredientes="Costilla de cerdo fresca, marinado de ajo, sal de grano, pimienta negra, tomillo, romero y aceite de oliva.">📋 Ingredientes</button>
+            </div>
+        </div>
+
+        <div class="card" data-categoria="cerdo">
+            <img src="{{ url_for('static', filename='images/cerdo2.png') }}" alt="Asado de tira">
+            <div class="card-body">
+                <h4>Asado de tira de cerdo</h4>
+                <div class="reseñas">⭐⭐⭐⭐ <span>(62 reseñas)</span></div>
+                <p>Corte transversal de costillas, jugoso y lleno de sabor.</p>
+                <div class="card-footer">
+                    <div class="precio">$190 <small>MXN</small></div>
+                    <a href="#" class="btn">+ Carrito</a>
+                </div>
+                <button class="btn-info" data-ingredientes="Tira de costilla de cerdo, sal de mar, ajo en polvo, pimentón ahumado, pimienta negra, jugo de limón.">📋 Ingredientes</button>
+            </div>
+        </div>
+
+        <div class="card" data-categoria="res">
+            <img src="{{ url_for('static', filename='images/res1.png') }}" alt="Carne de hamburguesa">
+            <div class="card-body">
+                <h4>Carne de hamburguesa</h4>
+                <div class="reseñas">⭐⭐⭐⭐⭐ <span>(132 reseñas)</span></div>
+                <p>Carne molida sazonada y jugosa para hamburguesas caseras.</p>
+                <div class="card-footer">
+                    <div class="precio">$175 <small>MXN</small></div>
+                    <a href="#" class="btn">+ Carrito</a>
+                </div>
+                <button class="btn-info" data-ingredientes="Carne de res molida 80/20, sal, pimienta negra, cebolla en polvo, ajo en polvo, mostaza seca, humo líquido natural.">📋 Ingredientes</button>
+            </div>
+        </div>
+
+        <div class="card" data-categoria="res">
+            <img src="{{ url_for('static', filename='images/res2.png') }}" alt="Costiburger">
+            <div class="card-body">
+                <h4>Costiburger</h4>
+                <div class="reseñas">⭐⭐⭐⭐ <span>(72 reseñas)</span></div>
+                <p>Mezcla de hamburguesa y costilla, textura tierna y sabor intenso.</p>
+                <div class="card-footer">
+                    <div class="precio">$165 <small>MXN</small></div>
+                    <a href="#" class="btn">+ Carrito</a>
+                </div>
+                <button class="btn-info" data-ingredientes="Mezcla de carne de res y costilla de cerdo, ajo, cebolla, sal, pimienta, pimentón dulce, aceite de girasol.">📋 Ingredientes</button>
+            </div>
+        </div>
+
+        <div class="card" data-categoria="salsas">
+            <img src="{{ url_for('static', filename='images/sal1.png') }}" alt="Chimichurri">
+            <div class="card-body">
+                <h4>Chimichurri</h4>
+                <div class="reseñas">⭐⭐⭐⭐⭐ <span>(232 reseñas)</span></div>
+                <p>Salsa fresca y aromática de hierbas, ajo y aceite.</p>
+                <div class="card-footer">
+                    <div class="precio">$50 <small>MXN</small></div>
+                    <a href="#" class="btn">+ Carrito</a>
+                </div>
+                <button class="btn-info" data-ingredientes="Perejil fresco, orégano seco, ajo, vinagre de vino tinto, aceite de oliva extra virgen, sal, pimienta roja y negra, ají molido.">📋 Ingredientes</button>
+            </div>
+        </div>
+
+        <div class="card" data-categoria="salsas">
+            <img src="{{ url_for('static', filename='images/sal2.png') }}" alt="Guasacaca">
+            <div class="card-body">
+                <h4>Guasacaca</h4>
+                <div class="reseñas">⭐⭐⭐ <span>(22 reseñas)</span></div>
+                <p>Salsa cremosa de aguacate y especias, perfecta para carnes.</p>
+                <div class="card-footer">
+                    <div class="precio">$70 <small>MXN</small></div>
+                    <a href="#" class="btn">+ Carrito</a>
+                </div>
+                <button class="btn-info" data-ingredientes="Aguacate maduro, pimiento verde, cebolla blanca, ajo, cilantro, vinagre blanco, sal, pimienta, aceite vegetal.">📋 Ingredientes</button>
+            </div>
+        </div>
+
+        </section>
+
+        <!-- TABLA COMPARATIVA -->
+        <section class="tabla-section">
+            <div class="tabla-header">
+                <span class="section-badge">Comparativa</span>
+                <h3>Compara nuestros productos</h3>
+                <p>Encuentra el producto ideal según tus preferencias</p>
+            </div>
+
+            <div class="tabla-wrapper">
+                <table class="tabla-comparativa">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Precio</th>
+                            <th>Calificación</th>
+                            <th>Reseñas</th>
+                            <th>Descripción corta</th>
+                            <th>Ideal para</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="fila-destacada">
+                            <td><span class="badge-tabla">🏆 Más vendido</span><br>Chistorras</td>
+                            <td class="precio-tabla">$120 MXN</td>
+                            <td>⭐⭐⭐⭐⭐</td>
+                            <td>162</td>
+                            <td>Chorizo artesanal con especias tradicionales.</td>
+                            <td>Parrilla y asados</td>
+                        </tr>
+                        <tr>
+                            <td>🍔 Choriburger</td>
+                            <td class="precio-tabla">$135 MXN</td>
+                            <td>⭐⭐⭐⭐⭐</td>
+                            <td>32</td>
+                            <td>Chile verde y hierbas frescas.</td>
+                            <td>Hamburguesas</td>
+                        </tr>
+                        <tr>
+                            <td>🥩 Costilla de cerdo</td>
+                            <td class="precio-tabla">$165 MXN</td>
+                            <td>⭐⭐⭐⭐</td>
+                            <td>32</td>
+                            <td>Corte jugoso con sabor intenso.</td>
+                            <td>Horno y parrilla</td>
+                        </tr>
+                        <tr>
+                            <td>🔥 Asado de tira de cerdo</td>
+                            <td class="precio-tabla">$190 MXN</td>
+                            <td>⭐⭐⭐⭐</td>
+                            <td>62</td>
+                            <td>Costillas transversales, jugosas y sabrosas.</td>
+                            <td>Parrilla y horno</td>
+                        </tr>
+                        <tr>
+                            <td>🍖 Carne de hamburguesa</td>
+                            <td class="precio-tabla">$175 MXN</td>
+                            <td>⭐⭐⭐⭐⭐</td>
+                            <td>132</td>
+                            <td>Carne molida sazonada y jugosa.</td>
+                            <td>Hamburguesas caseras</td>
+                        </tr>
+                        <tr>
+                            <td>🥩 Costiburger</td>
+                            <td class="precio-tabla">$165 MXN</td>
+                            <td>⭐⭐⭐⭐</td>
+                            <td>72</td>
+                            <td>Mezcla de hamburguesa y costilla.</td>
+                            <td>Parrilla especial</td>
+                        </tr>
+                        <tr>
+                            <td>🌿 Chimichurri</td>
+                            <td class="precio-tabla">$50 MXN</td>
+                            <td>⭐⭐⭐⭐⭐</td>
+                            <td>232</td>
+                            <td>Salsa fresca de hierbas y ajo.</td>
+                            <td>Acompañamiento</td>
+                        </tr>
+                        <tr>
+                            <td>🥑 Guasacaca</td>
+                            <td class="precio-tabla">$70 MXN</td>
+                            <td>⭐⭐⭐</td>
+                            <td>22</td>
+                            <td>Salsa cremosa de aguacate y especias.</td>
+                            <td>Carnes y empanadas</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+        <button class="modal-cerrar" id="modalCerrar">✕</button>
+        <div class="modal-icon">📋</div>
+        <h4 id="modalTitulo">Ingredientes</h4>
+        <p id="modalContenido"></p>
+    </div>
+</div>
+
+
+{% endblock %}

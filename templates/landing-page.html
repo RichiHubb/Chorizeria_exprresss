@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Tienda{% endblock %}
+
+{% block content %}
+
+
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-badge">🔥 Sabor Artesanal Venezolano</span>
+        <h2>El sabor que enciende<br>tus <span class="highlight">parrilladas</span></h2>
+        <p>Chorizos artesanales preparados con ingredientes frescos y recetas tradicionales que conquistan cada bocado.</p>
+        <div class="hero-btns">
+            <a href="{{ url_for('productos') }}" class="btn-hero">
+                Ir a productos
+            </a>
+            <a href="#" class="btn-hero-outline">Conocer más</a>
+        </div>
+    </div>
+    <div class="hero-stats">
+        <div class="stat"><strong>+500</strong><span>Clientes felices</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>100%</strong><span>Ingredientes frescos</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>20+</strong><span>Variedades</span></div>
+    </div>
+</section>
+
+<!-- SECCIÓN POR QUÉ NOSOTROS -->
+<section class="porque">
+    <div class="porque-content">
+        <span class="section-badge">¿Por qué elegirnos?</span>
+        <h3>Tradición y sabor en cada <span class="highlight-dark">mordida</span></h3>
+        <p>En La Chorizería Express llevamos el auténtico sabor mexicano directamente a tu mesa, con ingredientes seleccionados y recetas de generaciones.</p>
+    </div>
+    <div class="porque-grid">
+        <div class="feature">
+            <div class="feature-icon">🌶️</div>
+            <h4>Recetas Originales</h4>
+            <p>Preparadas con especias y chiles seleccionados de las mejores regiones de México.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">🧑‍🍳</div>
+            <h4>Hecho a Mano</h4>
+            <p>Cada pieza es elaborada artesanalmente por maestros chorizeros con años de experiencia.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">🚚</div>
+            <h4>Entrega Rápida</h4>
+            <p>Recibe tus pedidos frescos en la puerta de tu casa el mismo día.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">✅</div>
+            <h4>Calidad Garantizada</h4>
+            <p>Cumplimos con los más altos estándares de higiene y frescura en cada producto.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h3>¿Listo para el mejor chorizo de tu vida?</h3>
+    <p>Explora nuestra tienda y elige entre más de 20 variedades artesanales.</p>
+    <a href="#" class="btn-hero">Ver todos los productos</a>
+</section>
+
+{% endblock %}
