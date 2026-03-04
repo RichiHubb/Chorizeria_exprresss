@@ -1326,6 +1326,12 @@ footer {
 [data-theme="dark"] .form-check { color: #aaa !important; }
 [data-theme="dark"] .exito-msg  { background: rgba(18,18,18,0.97) !important; }
 [data-theme="dark"] .exito-box h4 { color: #ffffff !important; }
+[data-theme="dark"] .cta h3,
+[data-theme="dark"] .cta p,
+[data-theme="dark"] .porque-content h3,
+[data-theme="dark"] .porque-content p {
+    color: #ffffff !important;
+}
 
 /* RESPONSIVE */
 @media (max-width: 768px) {
@@ -1345,6 +1351,187 @@ footer {
 [data-theme="dark"] .form-group.valido input,
 [data-theme="dark"] .form-group.valido textarea {
     background: #0f2a1a !important;
+}
+
+[data-theme="dark"] .section-header h2,
+[data-theme="dark"] .section-header h3,
+[data-theme="dark"] .section-header p {
+    color: #ffffff !important;
+}
+
+/* ═══════════════════════════════════════
+   RESEÑAS POR CARD
+═══════════════════════════════════════ */
+.btn-resena {
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px;
+    background: none;
+    border: 2px dashed #ddd;
+    color: #888;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all .2s;
+}
+
+.btn-resena:hover {
+    border-color: var(--rojo);
+    color: var(--rojo);
+    background: rgba(196,22,28,0.04);
+}
+
+/* FORMULARIO INLINE */
+.form-resena {
+    margin-top: 10px;
+    background: var(--gris, #f4f4f4);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: fadeIn .3s ease;
+}
+
+.form-resena input,
+.form-resena textarea {
+    padding: 9px 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 7px;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    background: white;
+    color: var(--negro);
+    resize: none;
+    transition: border .2s;
+}
+
+.form-resena input:focus,
+.form-resena textarea:focus {
+    outline: none;
+    border-color: var(--rojo);
+}
+
+.form-resena-stars {
+    display: flex;
+    gap: 6px;
+}
+
+.form-resena-stars span {
+    font-size: 20px;
+    cursor: pointer;
+    opacity: .4;
+    transition: opacity .2s, transform .2s;
+}
+
+.form-resena-stars span.activa,
+.form-resena-stars span:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.form-resena-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-publicar {
+    flex: 1;
+    background: var(--rojo);
+    color: white;
+    border: none;
+    padding: 9px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all .2s;
+}
+
+.btn-publicar:hover { background: var(--rojo-oscuro); }
+
+.btn-cancelar-resena {
+    background: #eee;
+    color: #666;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: all .2s;
+}
+
+.btn-cancelar-resena:hover { background: #ddd; }
+
+/* CARD DE RESEÑA */
+.resena-card {
+    margin-top: 10px;
+    background: white;
+    border: 1px solid #f0f0f0;
+    border-radius: 10px;
+    padding: 12px 14px;
+    position: relative;
+    animation: fadeIn .3s ease;
+}
+
+.resena-card .resena-autor {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--negro);
+    margin-bottom: 3px;
+}
+
+.resena-card .resena-estrellas {
+    font-size: 12px;
+    color: #ffb400;
+    margin-bottom: 5px;
+}
+
+.resena-card .resena-texto {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+}
+
+.btn-eliminar-resena {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #ccc;
+    font-size: 16px;
+    cursor: pointer;
+    transition: color .2s;
+    line-height: 1;
+}
+
+
+
+.btn-eliminar-resena:hover { color: var(--rojo); }
+
+/* MODO OSCURO */
+[data-theme="dark"] .form-resena { background: #2a2a2a !important; }
+[data-theme="dark"] .form-resena input,
+[data-theme="dark"] .form-resena textarea {
+    background: #1e1e1e !important;
+    border-color: #3a3a3a !important;
+    color: #fff !important;
+}
+[data-theme="dark"] .resena-card {
+    background: #2a2a2a !important;
+    border-color: #3a3a3a !important;
+}
+[data-theme="dark"] .resena-card .resena-autor { color: #fff !important; }
+[data-theme="dark"] .resena-card .resena-texto { color: #aaa !important; }
+[data-theme="dark"] .btn-cancelar-resena {
+    background: #3a3a3a !important;
+    color: #aaa !important;
 }
 
 
