@@ -1,64 +1,127 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <!-- FORMULARIO DE CONTACTO -->
-    <section class="contacto-section">
-        <div class="contacto-wrapper">
-            <div class="contacto-info">
-                <span class="section-badge">📬 Contáctanos</span>
-                <h3>¿Tienes alguna pregunta?</h3>
-                <p>Escríbenos y te respondemos a la brevedad.</p>
-                <div class="contacto-datos">
-                    <div class="dato">📍 <span>Calle Principal #123, México</span></div>
-                    <div class="dato">📞 <span>55 1234 5678</span></div>
-                    <div class="dato">📧 <span>contacto@chorizeria.com</span></div>
-                </div>
-            </div>
+{% extends "base.html" %}
 
-            <div class="contacto-form">
-                <div class="form-row">
-                    <div class="form-group" id="cf-nombre">
-                        <label>Nombre *</label>
-                        <input type="text" id="cfNombre" placeholder="Tu nombre completo" maxlength="50" />
-                        <span class="error-msg">El nombre es obligatorio (mín. 3 caracteres).</span>
-                    </div>
-                    <div class="form-group" id="cf-correo">
-                        <label>Correo *</label>
-                        <input type="email" id="cfCorreo" placeholder="tucorreo@email.com" />
-                        <span class="error-msg">Ingresa un correo válido.</span>
-                    </div>
-                </div>
-                <div class="form-group" id="cf-asunto">
-                    <label>Asunto</label>
-                    <input type="text" id="cfAsunto" placeholder="¿De qué trata tu mensaje?" maxlength="80" />
-                </div>
-                <div class="form-group" id="cf-mensaje">
-                    <label>Mensaje *</label>
-                    <textarea id="cfMensaje" rows="5" placeholder="Escribe tu mensaje aquí..." maxlength="500"></textarea>
-                    <span class="error-msg">El mensaje es obligatorio (mín. 10 caracteres).</span>
-                    <span class="char-contador" id="charContador">0 / 500</span>
-                </div>
-                <button class="btn-enviar" id="btnEnviar">
-                    <span class="btn-texto">Enviar mensaje ✉️</span>
-                    <span class="btn-loading" style="display:none">Enviando...</span>
-                </button>
-            </div>
+{% block title %}Nosotros{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <main>
+
+        <!-- HERO / ENCABEZADO -->
+        <div class="section-header">
+            <h2>Sobre Nosotros</h2>
+            <p>Pasión por el sabor, tradición y calidad artesanal</p>
         </div>
 
-        <!-- MENSAJE DE ÉXITO -->
-        <div class="exito-msg" id="exitoMsg">
-            <div class="exito-box">
-                <div class="exito-icono">✅</div>
-                <h4>¡Mensaje enviado!</h4>
-                <p>Gracias por contactarnos. Te responderemos pronto.</p>
-                <button class="btn-nuevo" id="btnNuevo">Enviar otro mensaje</button>
+        <!-- HISTORIA -->
+        <section class="historia-section">
+            <div class="historia-card">
+                <span class="section-badge">🔥 Nuestra Historia</span>
+                <h3>Tradición que se saborea</h3>
+                <p>
+                    En <strong>Chorizería Artesanal</strong> comenzamos como un negocio familiar
+                    con la misión de llevar a tu mesa productos frescos, auténticos y llenos de sabor.
+                    Cada receta ha sido perfeccionada con el tiempo, respetando técnicas tradicionales
+                    y utilizando ingredientes de la más alta calidad.
+                </p>
             </div>
-        </div>
-    </section>
-</body>
-</html>
+        </section>
+
+        <!-- VALORES -->
+        <section class="valores-section">
+            <div class="section-header">
+                <h3>Nuestros Valores</h3>
+                <p>Lo que nos diferencia en cada producto</p>
+            </div>
+
+            <div class="valores-grid">
+
+                <div class="card">
+                    <div class="card-body">
+                        <h4>🥩 Calidad Premium</h4>
+                        <p>Seleccionamos cuidadosamente cada ingrediente para garantizar frescura y sabor incomparable.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <h4>👨‍🍳 Tradición Artesanal</h4>
+                        <p>Elaboramos nuestros productos con recetas tradicionales y procesos naturales.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <h4>🌿 Ingredientes Naturales</h4>
+                        <p>Sin conservadores artificiales, solo especias y carnes seleccionadas.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <h4>❤️ Pasión por el Sabor</h4>
+                        <p>Cada producto está hecho con dedicación para ofrecer una experiencia única.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- POR QUÉ ELEGIRNOS (tipo tabla comparativa) -->
+        <section class="tabla-section">
+            <div class="tabla-header">
+                <span class="section-badge">⭐ Diferenciadores</span>
+                <h3>¿Por qué elegirnos?</h3>
+                <p>Compromiso que se nota en cada detalle</p>
+            </div>
+
+            <div class="tabla-wrapper">
+                <table class="tabla-comparativa">
+                    <thead>
+                        <tr>
+                            <th>Aspecto</th>
+                            <th>Nosotros</th>
+                            <th>Promedio del mercado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="fila-destacada">
+                            <td>Calidad de carne</td>
+                            <td>Seleccionada y fresca</td>
+                            <td>Estándar comercial</td>
+                        </tr>
+                        <tr>
+                            <td>Proceso</td>
+                            <td>Artesanal</td>
+                            <td>Industrial</td>
+                        </tr>
+                        <tr>
+                            <td>Ingredientes</td>
+                            <td>Naturales</td>
+                            <td>Con conservadores</td>
+                        </tr>
+                        <tr>
+                            <td>Sabor</td>
+                            <td>Intenso y tradicional</td>
+                            <td>Convencional</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- LLAMADA A LA ACCIÓN -->
+        <section class="cta-section">
+            <div class="cta-box">
+                <h3>¿Listo para probar lo mejor?</h3>
+                <p>Descubre nuestros productos y vive la experiencia artesanal.</p>
+                <a href="{{ url_for('productos') }}" class="btn">Ver Productos 🛒</a>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}
