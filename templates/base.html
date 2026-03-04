@@ -28,6 +28,7 @@
         <a href="{{ url_for('landingPage') }}" class="nav-link">Inicio</a>
         <a href="{{ url_for('productos') }}" class="nav-link">Tienda</a>
         <a href="{{ url_for('nosotros') }}" class="nav-link">Nosotros</a>
+        <a href="{{ url_for('contacto') }}" class="nav-link">Contactos</a>
 
         {% if session.get("login") %}
             
@@ -211,7 +212,7 @@
 
     function setError(fgId, msg) {
         const fg = document.getElementById(fgId);
-        fg.querySelector(".error-msg").textContent = "⚠️ " + msg;
+        fg.querySelector(".error-msg").textContent =  msg;
         fg.classList.add("invalid");
         fg.classList.remove("valido");
         return false;
@@ -307,12 +308,12 @@
         const privacidad = document.getElementById("cfPrivacidad").checked;
 
         if (!privacidad) {
-            mostrarToast("⚠️ Acepta la política de privacidad.", "error");
+            mostrarToast("Acepta la política de privacidad.", "error");
             return;
         }
 
         if (!nombreOk || !correoOk || !telefonoOk || !asuntoOk || !mensajeOk) {
-            mostrarToast("⚠️ Corrige los errores antes de enviar.", "error");
+            mostrarToast("Corrige los errores antes de enviar.", "error");
             return;
         }
 
@@ -344,6 +345,92 @@
             fg.classList.remove("invalid","valido");
         });
     });
+    </script>
+
+    <script>
+        /* ── RESEÑAS POR CARD ── */
+        function abrirFormResena(btn) {
+            document.querySelectorAll(".form-resena").forEach(f => f.remove());
+            let estrellas = 0;
+
+            const container = btn.nextElementSibling;
+
+            const form = document.createElement("div");
+            form.className = "form-resena";
+            form.innerHTML = `
+                <div class="form-resena-stars">
+                    <span data-val="1">⭐</span>
+                    <span data-val="2">⭐</span>
+                    <span data-val="3">⭐</span>
+                    <span data-val="4">⭐</span>
+                    <span data-val="5">⭐</span>
+                </div>
+                <textarea class="resena-texto" rows="2" placeholder="Escribe tu opinión..." maxlength="150"></textarea>
+                <div class="form-resena-btns">
+                    <button class="btn-publicar">Publicar</button>
+                    <button class="btn-cancelar-resena">Cancelar</button>
+                </div>
+            `;
+
+            container.appendChild(form);
+
+            // Estrellas interactivas
+            form.querySelectorAll(".form-resena-stars span").forEach(star => {
+                star.addEventListener("click", function() {
+                    estrellas = parseInt(this.dataset.val);
+                    form.querySelectorAll(".form-resena-stars span").forEach((s, i) => {
+                        s.classList.toggle("activa", i < estrellas);
+                    });
+                });
+
+                // Hover preview
+                star.addEventListener("mouseover", function() {
+                    const val = parseInt(this.dataset.val);
+                    form.querySelectorAll(".form-resena-stars span").forEach((s, i) => {
+                        s.style.opacity = i < val ? "1" : "0.3";
+                    });
+                });
+
+                star.addEventListener("mouseout", function() {
+                    form.querySelectorAll(".form-resena-stars span").forEach((s, i) => {
+                        s.style.opacity = i < estrellas ? "1" : "0.3";
+                    });
+                });
+            });
+
+            // Publicar
+            form.querySelector(".btn-publicar").addEventListener("click", () => {
+                const texto = form.querySelector(".resena-texto").value.trim();
+                if (!estrellas) { mostrarToast("Selecciona una calificación.", "error"); return; }
+                if (!texto)     { mostrarToast("Escribe tu opinión.", "error"); return; }
+
+                const card = document.createElement("div");
+                card.className = "resena-card";
+                card.innerHTML = `
+                    <button class="btn-eliminar-resena" title="Eliminar">✕</button>
+                    <div class="resena-estrellas">${"⭐".repeat(estrellas)}</div>
+                    <div class="resena-texto">"${texto}"</div>
+                `;
+
+                card.querySelector(".btn-eliminar-resena").addEventListener("click", () => {
+                    card.style.opacity = "0";
+                    card.style.transition = "all .3s";
+                    setTimeout(() => card.remove(), 300);
+                    mostrarToast("🗑️ Opinión eliminada.", "info");
+                });
+
+                container.appendChild(card);
+                form.remove();
+                estrellas = 0;
+                mostrarToast("¡Opinión publicada!", "success");
+            });
+
+            form.querySelector(".btn-cancelar-resena").addEventListener("click", () => {
+                form.remove();
+                estrellas = 0;
+            });
+        }
+        
     </script>
 </body>
 </body>
